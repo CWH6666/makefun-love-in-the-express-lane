@@ -32,6 +32,8 @@ SENTENCE = (
 
 def main():
     assert 1 <= len(SENTENCE) <= 280
+    assert SENTENCE == SENTENCE.strip()
+    assert SENTENCE.splitlines() == [SENTENCE]
     assert SENTENCE[-1] in ".!?" and not any(c in ".!?" for c in SENTENCE[:-1])
 
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
